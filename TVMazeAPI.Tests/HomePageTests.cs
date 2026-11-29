@@ -1,26 +1,9 @@
 using Microsoft.Playwright;
-using Microsoft.Playwright.NUnit;
 
 namespace TVMazeAPI.Tests;
 
-public class HomePageTests : PageTest
+public class HomePageTests : TvFinderTest
 {
-    private const string BaseUrl = "https://hassaneraghubi.github.io/SACA3API/";
-
-    private async Task SearchFor(string query)
-    {
-        var input = Page.GetByRole(AriaRole.Searchbox, new() { Name = "Search for a TV show..." });
-        await input.FillAsync(query);
-        var searchButton = Page.GetByRole(AriaRole.Button, new() { Name = "Search" });
-        await searchButton.ClickAsync();
-    }
-
-    [SetUp]
-    public void Setup()
-    {
-        SetDefaultExpectTimeout(30_000);
-    }
-
     [Test]
     public async Task HomePage_ShowsAiringTodayHeading()
     {
@@ -58,7 +41,7 @@ public class HomePageTests : PageTest
     }
 
     [Test]
-    public async Task Search_ShowNoResults()
+    public async Task Search_ShowsNoResultsMessage()
     {
         await Page.GotoAsync(BaseUrl);
         await SearchFor("zzqqxx");
