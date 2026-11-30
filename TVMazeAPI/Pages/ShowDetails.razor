@@ -158,6 +158,30 @@ else
                 </tbody>
             </table>
         </div>
+        @if (SeasonRatings.Any(s => s.Average != null))
+        {
+            <h3 class="h5 mt-4 mb-3">Average rating by season</h3>
+
+            @foreach (var season in SeasonRatings)
+            {
+                <div class="d-flex align-items-center mb-2">
+                    <div class="text-nowrap small" style="width: 6rem;">Season @season.Season</div>
+
+                    <div class="progress flex-grow-1" style="height: 1.25rem;">
+                        @if (season.Average != null)
+                        {
+                            <div class="progress-bar @(season.Season == selectedSeason ? "bg-primary" : "bg-warning")" role="progressbar" style="width: @((int)(season.Average * 10))%;"
+                                 aria-label="Season @season.Season rating" aria-valuenow="@season.Average" aria-valuemin="0"
+                                 aria-valuemax="10"></div>
+                        }
+                    </div>
+
+                    <div class="text-end small ms-2" style="width: 4.5rem;">
+                        @(season.Average != null ? season.Average.Value.ToString("0.0") : "No rating")
+                    </div>
+                </div>
+            }
+        }
     }
 }
 
@@ -178,13 +202,24 @@ else
         {
             return episodes?.Select(e => e.Season).Distinct().Order().ToList() ?? new();
         }
-    } 
+    }
 
     private List<Episode> SelectedSeasonEpisodes
     {
         get
         {
             return episodes?.Where(e => e.Season == selectedSeason).ToList() ?? new();
+        }
+    }
+
+    private List<SeasonRating> SeasonRatings
+    {
+        get
+        {
+            return episodes?.GroupBy(e => e.Season)
+            .Select(g => new SeasonRating(g.Key, g.Average(e => e.Rating?.Average)))
+            .OrderBy(s => s.Season).ToList() ?? new();
+    
         }
     }
 
@@ -221,5 +256,4 @@ else
             errorMessage = "Couldn't load this show.";
         }
     }
-
 }
