@@ -2,7 +2,7 @@ namespace TVMazeAPI.Models;
 
 public class Show
 {
-    public int ID
+    public int Id
     {
         get;set;
     }
