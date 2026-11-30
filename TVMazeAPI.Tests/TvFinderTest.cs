@@ -5,7 +5,7 @@ namespace TVMazeAPI.Tests;
 
 public abstract class TvFinderTest : PageTest
 {
-    protected const string BaseUrl = "https://hassaneraghubi.github.io/SACA3API/";
+    protected static readonly string BaseUrl = Environment.GetEnvironmentVariable("BASE_URL") ?? "http://localhost:5056/";
 
     protected async Task SearchFor(string query)
     {
