@@ -79,10 +79,10 @@ else
 
     <h1>Airing Today</h1>
 
-    @if (errorMessage != null)
+    @if (scheduleError != null)
     {
         <div class="alert alert-danger">
-            @errorMessage
+            @scheduleError
         </div>
         
     }
@@ -110,7 +110,7 @@ else
 
 @code {
     private List<ScheduleItem>? schedule;
-    private string? errorMessage;
+    private string? scheduleError;
     private SearchInput searchInput = new();
     private List<SearchResult>? searchResults;
     private bool isSearching;
@@ -156,12 +156,15 @@ else
         }
         catch
         {
-            errorMessage = "Couldn't load today's schedule";
+            scheduleError = "Couldn't load today's schedule";
         }
     }
 
-    private static string EpisodeLabel(ScheduleItem item) =>
-        $"S{item.Season} E{item.Number} – {item.Name}";
+    private static string EpisodeLabel(ScheduleItem item)
+    {
+        var episode = item.Number != null ? $"E{item.Number}" : "Special";
+        return $"S{item.Season} {episode} – {item.Name}";
+    }
 
     private async Task SearchAsync()
     {
