@@ -26,6 +26,22 @@ jobs:
 
       - name: Publish
         run: dotnet publish TVMazeAPI/TVMazeAPI.csproj -c Release -o release
+        
+      - name: Build tests
+        run: dotnet build TVMazeAPI.Tests/TVMazeAPI.Tests.csproj -c Release
+
+      - name: Install Playwright browser
+        run: pwsh TVMazeAPI.Tests/bin/Release/net10.0/playwright.ps1 install --with-deps chromium
+
+      - name: Serve the app locally
+        run: |
+          npx --yes serve -s release/wwwroot -l 5000 &
+          curl --retry 15 --retry-connrefused --retry-delay 1 -s http://localhost:5000 > /dev/null
+
+      - name: Run E2E tests
+        env:
+          BASE_URL: http://localhost:5000/
+        run: dotnet test TVMazeAPI.Tests/TVMazeAPI.Tests.csproj -c Release --no-build
 
       - name: Fix base path for GitHub Pages
         env:
