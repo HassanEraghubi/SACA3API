@@ -76,7 +76,6 @@
 }
 else
 {
-
     <h1>Airing Today</h1>
 
     @if (scheduleError != null)
@@ -84,7 +83,6 @@ else
         <div class="alert alert-danger">
             @scheduleError
         </div>
-        
     }
     else if (schedule == null)
     {
@@ -116,7 +114,6 @@ else
     private bool isSearching;
     private string? searchError;
     private string lastQuery = "";
-
     private SortOption selectedSort;
     private string selectedGenre = "";
 
@@ -127,6 +124,7 @@ else
             return searchResults?.SelectMany(r => r.Show.Genres).Distinct().Order().ToList() ?? new();
         }
     }
+
     private List<SearchResult> DisplayedResults
     {
         get
@@ -141,10 +139,7 @@ else
                 SortOption.Rating => filtered.OrderByDescending(r => r.Show.Rating?.Average).ToList(),
                 SortOption.Newest => filtered.OrderByDescending(r => r.Show.Premiered).ToList(),
                 _ => filtered
-                
             };
-
-
         }
     }
 
@@ -156,7 +151,7 @@ else
         }
         catch
         {
-            scheduleError = "Couldn't load today's schedule";
+            scheduleError = "Couldn't load today's schedule.";
         }
     }
 
@@ -179,7 +174,7 @@ else
         }
         catch
         {
-            searchError = "Couldn't search, please try again";
+            searchError = "Couldn't search, please try again.";
         }
         finally
         {
@@ -196,10 +191,8 @@ else
 
     private static string ShowLabel(Show show)
     {
-        var genres = show.Genres.Count > 0 ? string.Join(", ", show.Genres) : "No Genres";
+        var genres = show.Genres.Count > 0 ? string.Join(", ", show.Genres) : "No genres";
         var year = show.Premiered?.Year.ToString() ?? "Unknown year";
-
-        return $"{genres} · {year} ";
+        return $"{genres} · {year}";
     }
-
 }

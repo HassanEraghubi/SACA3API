@@ -1,27 +1,23 @@
-
-
 <div class="card h-100">
-    @if(Show.Image?.Medium != null)
-        {
-            <img src="@Show.Image.Medium" class="card-img-top" alt="@Show.Name" />
-        }
+    @if (Show.Image?.Medium != null)
+    {
+        <img src="@Show.Image.Medium" class="card-img-top" alt="@Show.Name" />
+    }
     <div class="card-body">
         <h5 class="card-title">
             <a href="show/@Show.Id" class="stretched-link text-decoration-none">@Show.Name</a>
         </h5>
-    @if (Subtitle != null)
-    {
-        <p class="card-text">@Subtitle</p>
-    }
+        @if (Subtitle != null)
+        {
+            <p class="card-text">@Subtitle</p>
+        }
     </div>
 </div>
 
-@code{
+@code {
     [Parameter, EditorRequired]
-    public Show Show{get;set;} = new Show();
+    public Show Show { get; set; } = new();
 
     [Parameter]
-    public string? Subtitle{get;set;}
-
-    
+    public string? Subtitle { get; set; }
 }

@@ -1,5 +1,6 @@
 @page "/show/{Id:int}"
 @inject TvMazeService TvMaze
+@using System.Net
 
 <PageTitle>@(show?.Name ?? "Show details")</PageTitle>
 
@@ -247,7 +248,7 @@ else
 
             selectedSeason = Seasons.FirstOrDefault();
         }
-        catch (HttpRequestException ex) when (ex.StatusCode == System.Net.HttpStatusCode.NotFound)
+        catch (HttpRequestException ex) when (ex.StatusCode == HttpStatusCode.NotFound)
         {
             notFound = true;
         }
