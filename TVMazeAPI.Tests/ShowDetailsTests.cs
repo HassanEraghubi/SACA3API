@@ -15,7 +15,7 @@ public class ShowDetailsTests : TvFinderTest
         await card.ClickAsync();
         var heading = Page.GetByRole(AriaRole.Heading, new() { Name = "The Simpsons" });
         await Expect(heading).ToBeVisibleAsync();
-        await Expect(Page).ToHaveURLAsync(BaseUrl+"show/83");
+        await Expect(Page).ToHaveURLAsync(BaseUrl + "show/83");
     }
 
     [Test]
