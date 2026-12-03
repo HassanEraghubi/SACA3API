@@ -5,7 +5,6 @@ namespace TVMazeAPI.Tests;
 
 public class ShowDetailsTests : TvFinderTest
 {
-
     [Test]
     public async Task ClickingResult_OpensShowDetails()
     {
