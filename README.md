@@ -1,5 +1,8 @@
 # 📺 TV Finder
 
+[![Build and deploy](https://github.com/HassanEraghubi/SACA3API/actions/workflows/deploy.yml/badge.svg)](https://github.com/HassanEraghubi/SACA3API/actions/workflows/deploy.yml)
+[![CodeFactor](https://www.codefactor.io/repository/github/hassaneraghubi/saca3api/badge)](https://www.codefactor.io/repository/github/hassaneraghubi/saca3api)
+
 A Blazor WebAssembly app for browsing what's on TV today, searching for shows, and exploring their cast, episodes and ratings. All data comes live from the public [TVMaze API](https://www.tvmaze.com/api).
 
 **Live site:** https://hassaneraghubi.github.io/SACA3API/
