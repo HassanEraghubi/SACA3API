@@ -26,6 +26,9 @@ jobs:
 
       - name: Publish
         run: dotnet publish TVMazeAPI/TVMazeAPI.csproj -c Release -o release
+
+      - name: Check formatting
+        run: dotnet format TVMazeAPI.slnx --verify-no-changes
         
       - name: Build tests
         run: dotnet build TVMazeAPI.Tests/TVMazeAPI.Tests.csproj -c Release
