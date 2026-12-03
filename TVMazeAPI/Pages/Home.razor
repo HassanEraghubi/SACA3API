@@ -96,13 +96,31 @@ else
     {
         <div class="row row-cols-2 row-cols-md-4 g-3">
             
-            @foreach (var item in schedule)
+            @foreach (var item in PagedSchedule)
             {
                 <div class="col">
                     <ShowCard Show="item.Show" Subtitle="@EpisodeLabel(item)" />
                 </div>
             }
         </div>
+                @if (TotalPages > 1)
+        {
+            <nav class="d-flex justify-content-center align-items-center gap-3 mt-4" aria-label="Airing today pages">
+                <button type="button" class="btn btn-outline-primary"
+                        disabled="@(currentPage == 1)"
+                        @onclick="() => currentPage--">
+                      Previous
+                </button>
+
+                <span>Page @currentPage of @TotalPages</span>
+
+                <button type="button" class="btn btn-outline-primary"
+                        disabled="@(currentPage == TotalPages)"
+                        @onclick="() => currentPage++">
+                    Next 
+                </button>
+            </nav>
+        }
     }
 }
 
@@ -116,6 +134,26 @@ else
     private string lastQuery = "";
     private SortOption selectedSort;
     private string selectedGenre = "";
+    private const int PageSize = 8;
+    private int currentPage = 1;
+
+    private int TotalPages
+    {
+        get
+        {
+            double result = Math.Ceiling((double)(schedule?.Count ?? 0) / PageSize);
+            return (int)result;
+        }
+    }
+
+    private List<ScheduleItem> PagedSchedule
+    {
+        get
+        {
+            int n = (currentPage - 1) * PageSize;
+            return schedule?.Skip(n).Take(PageSize).ToList() ?? new();
+        }
+    }
 
     private List<string> AvailableGenres
     {
