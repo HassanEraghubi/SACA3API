@@ -48,4 +48,28 @@ public class HomePageTests : TvFinderTest
         var result = Page.GetByText("No shows found for \"zzqqxx\"");
         await Expect(result).ToBeVisibleAsync();
     }
+
+    [Test]
+    public async Task Paging_NextButtons()
+    {
+        //Skip if there aren't enough shows to page.
+
+        var response = await Page.APIRequest.GetAsync("https://api.tvmaze.com/schedule?country=GB");
+        var shows = await response.JsonAsync();
+        int count = shows?.GetArrayLength() ?? 0;
+
+        if (count <= 8)
+        {
+            Assert.Ignore("8 or fewer shows today, nothing to page.");
+        }
+        await Page.GotoAsync(BaseUrl);
+        var pageOne = Page.GetByText("Page 1 of");
+        await Expect(pageOne).ToBeVisibleAsync();
+        var previousButton = Page.GetByRole(AriaRole.Button, new() { Name = "Previous" });
+        await Expect(previousButton).ToBeDisabledAsync();
+        await Page.GetByRole(AriaRole.Button, new() { Name = "Next" }).ClickAsync();
+        var pageTwo = Page.GetByText("Page 2 of");
+        await Expect(pageTwo).ToBeVisibleAsync();
+        await Expect(previousButton).ToBeEnabledAsync();
+    }
 }
