@@ -1,7 +1,8 @@
 ﻿@page "/"
 @inject TvMazeService TvMaze
+@inject NavigationManager Nav
 
-<EditForm Model="searchInput" OnValidSubmit="SearchAsync" class="mb-4">
+<EditForm Model="searchInput" OnValidSubmit="Search" class="mb-4">
     <DataAnnotationsValidator />
 
     <div class="input-group">
@@ -103,21 +104,18 @@ else
                 </div>
             }
         </div>
-                @if (TotalPages > 1)
+        @if (TotalPages > 1)
         {
             <nav class="d-flex justify-content-center align-items-center gap-3 mt-4" aria-label="Airing today pages">
-                <button type="button" class="btn btn-outline-primary"
-                        disabled="@(currentPage == 1)"
-                        @onclick="() => currentPage--">
-                      Previous
+                <button type="button" class="btn btn-outline-primary" disabled="@(currentPage == 1)" @onclick="() => currentPage--">
+                    Previous
                 </button>
 
                 <span>Page @currentPage of @TotalPages</span>
 
-                <button type="button" class="btn btn-outline-primary"
-                        disabled="@(currentPage == TotalPages)"
+                <button type="button" class="btn btn-outline-primary" disabled="@(currentPage == TotalPages)"
                         @onclick="() => currentPage++">
-                    Next 
+                    Next
                 </button>
             </nav>
         }
@@ -136,6 +134,9 @@ else
     private string selectedGenre = "";
     private const int PageSize = 8;
     private int currentPage = 1;
+    
+    [SupplyParameterFromQuery(Name = "q")]
+    public string? Query { get; set; }
 
     private int TotalPages
     {
@@ -199,16 +200,26 @@ else
         return $"S{item.Season} {episode} – {item.Name}";
     }
 
-    private async Task SearchAsync()
+    protected override async Task OnParametersSetAsync()
     {
+        if (string.IsNullOrWhiteSpace(Query))
+        {
+            searchResults = null;
+            searchError = null;
+            searchInput = new();
+            return;
+        }
+
+        searchInput.Query = Query;
         searchError = null;
         isSearching = true;
-        lastQuery = searchInput.Query;
+        lastQuery = Query;
         selectedSort = SortOption.Relevance;
         selectedGenre = "";
+
         try
         {
-            searchResults = await TvMaze.SearchShowsAsync(searchInput.Query);
+            searchResults = await TvMaze.SearchShowsAsync(Query);
         }
         catch
         {
@@ -220,11 +231,14 @@ else
         }
     }
 
+    private void Search()
+    {
+        Nav.NavigateTo($"?q={Uri.EscapeDataString(searchInput.Query)}");
+    }
+
     private void ClearSearch()
     {
-        searchResults = null;
-        searchError = null;
-        searchInput = new();
+        Nav.NavigateTo("");
     }
 
     private static string ShowLabel(Show show)
