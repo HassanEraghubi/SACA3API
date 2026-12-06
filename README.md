@@ -12,12 +12,12 @@ A Blazor WebAssembly app for browsing what's on TV today, searching for shows, a
 ## Features
 
 - **Airing Today** – UK shows on today's schedule, shown as cards with paging (8 per page)
-- **Search** – find any show by name, with input validation (required, 2–100 characters),searches are stored in the URL (?q=...), so the back button returns to your results and search links can be shared
+- **Search** – find any show by name from the home page or any show's page, with input validation (required, 2–100 characters). Searches are stored in the URL (?q=...), so the back button returns to your results and search links can be shared
 - **Sort and filter** – sort results by relevance, name, rating or newest, and filter by genre
-- **Show details** – poster, year, rating, genres and summary for each show
+- **Show details** – poster, year, rating, genres and summary for each show, with a placeholder when there's no poster
 - **Cast** – the show's cast with photos, with a show all / show less toggle
 - **Episodes** – episode table split by season, with fallbacks for specials and missing data
-- **Rating chart** – average episode rating for each season, with the selected season highlighted
+- **Rating chart** – average episode rating for each season, with the selected season highlighted and a button to sort by rating so the best seasons are at the top
 - **Error handling** – loading states, friendly error messages, a "show not found" message and a custom 404 page
 
 ## Tech stack
@@ -36,7 +36,7 @@ A Blazor WebAssembly app for browsing what's on TV today, searching for shows, a
 ```
 TVMazeAPI/                Blazor WASM app
 ├── Pages/                Home, ShowDetails and NotFound pages
-├── Shared/               Reusable ShowCard component
+├── Shared/               Reusable ShowCard and SearchBox components
 ├── Layout/               Navbar and footer layout
 ├── Models/               Classes matching the TVMaze JSON
 └── Services/             TvMazeService – all API calls in one place
