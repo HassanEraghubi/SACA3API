@@ -1,0 +1,30 @@
+@inject NavigationManager Nav
+
+<EditForm Model="searchInput" OnValidSubmit="Search" class="mb-4">
+    <DataAnnotationsValidator />
+
+    <div class="input-group">
+        <InputText type="search" class="form-control" placeholder="Search for a TV show..."
+                   @bind-Value="searchInput.Query" />
+        <button type="submit" class="btn btn-primary">Search</button>
+    </div>
+    <ValidationMessage For="() => searchInput.Query" />
+</EditForm>
+
+@code {
+    private SearchInput searchInput = new();
+
+    [Parameter]
+    public string? Query { get; set;}
+
+    protected override void OnParametersSet()
+    {
+        searchInput.Query = Query ?? "";
+    }
+
+    private void Search()
+    {
+        Nav.NavigateTo($"?q={Uri.EscapeDataString(searchInput.Query)}");
+    }
+
+}

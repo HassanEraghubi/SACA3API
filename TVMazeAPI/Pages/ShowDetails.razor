@@ -4,6 +4,8 @@
 
 <PageTitle>@(show?.Name ?? "Show details")</PageTitle>
 
+<SearchBox />
+
 <a href="" class="btn btn-link px-0 mb-3" onclick="history.back(); return false;">Back</a>
 
 @if (errorMessage != null)

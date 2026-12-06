@@ -2,16 +2,7 @@
 @inject TvMazeService TvMaze
 @inject NavigationManager Nav
 
-<EditForm Model="searchInput" OnValidSubmit="Search" class="mb-4">
-    <DataAnnotationsValidator />
-
-    <div class="input-group">
-        <InputText type="search" class="form-control" placeholder="Search for a TV show..."
-                   @bind-Value="searchInput.Query" />
-        <button type="submit" class="btn btn-primary" disabled="@isSearching">Search</button>
-    </div>
-    <ValidationMessage For="() => searchInput.Query" />
-</EditForm>
+<SearchBox Query="@Query" />
 
 @if (searchResults != null || isSearching || searchError != null)
 {
@@ -125,7 +116,6 @@ else
 @code {
     private List<ScheduleItem>? schedule;
     private string? scheduleError;
-    private SearchInput searchInput = new();
     private List<SearchResult>? searchResults;
     private bool isSearching;
     private string? searchError;
@@ -206,11 +196,9 @@ else
         {
             searchResults = null;
             searchError = null;
-            searchInput = new();
             return;
         }
 
-        searchInput.Query = Query;
         searchError = null;
         isSearching = true;
         lastQuery = Query;
@@ -229,11 +217,6 @@ else
         {
             isSearching = false;
         }
-    }
-
-    private void Search()
-    {
-        Nav.NavigateTo($"?q={Uri.EscapeDataString(searchInput.Query)}");
     }
 
     private void ClearSearch()
