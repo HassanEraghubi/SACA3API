@@ -161,7 +161,12 @@ else
         </div>
         @if (SeasonRatings.Any(s => s.Average != null))
         {
-            <h3 class="h5 mt-4 mb-3">Average rating by season</h3>
+            <div class="d-flex justify-content-between align-items-center mt-4 mb-3">
+                <h3 class="h5 mb-0">Average rating by season</h3>
+                <button type="button" class="btn btn-sm btn-outline-secondary" @onclick="() => sortByRating = !sortByRating">
+                    @(sortByRating ? "Sort by season" : "Sort by rating")
+                </button>
+            </div>
 
             @foreach (var season in SeasonRatings)
             {
@@ -171,9 +176,9 @@ else
                     <div class="progress flex-grow-1" style="height: 1.25rem;">
                         @if (season.Average != null)
                         {
-                            <div class="progress-bar @(season.Season == selectedSeason ? "bg-primary" : "bg-warning")" role="progressbar" style="width: @((int)(season.Average * 10))%;"
-                                 aria-label="Season @season.Season rating" aria-valuenow="@season.Average" aria-valuemin="0"
-                                 aria-valuemax="10"></div>
+                            <div class="progress-bar @(season.Season == selectedSeason ? "bg-primary" : "bg-warning")" role="progressbar"
+                                 style="width: @((int)(season.Average * 10))%;" aria-label="Season @season.Season rating"
+                                 aria-valuenow="@season.Average" aria-valuemin="0" aria-valuemax="10"></div>
                         }
                     </div>
 
@@ -194,9 +199,9 @@ else
     private string? errorMessage;
     private List<CastMember>? cast;
     private bool showAllCast;
-
     private List<Episode>? episodes;
     private int selectedSeason;
+    private bool sortByRating;
     private List<int> Seasons
     {
         get
@@ -217,10 +222,9 @@ else
     {
         get
         {
-            return episodes?.GroupBy(e => e.Season)
-            .Select(g => new SeasonRating(g.Key, g.Average(e => e.Rating?.Average)))
-            .OrderBy(s => s.Season).ToList() ?? new();
-    
+            var ratings = episodes?.GroupBy(e => e.Season)
+            .Select(g => new SeasonRating(g.Key, g.Average(e => e.Rating?.Average))).ToList() ?? new();
+            return sortByRating ? ratings.OrderByDescending(r => r.Average).ToList() : ratings.OrderBy(s => s.Season).ToList();
         }
     }
 
