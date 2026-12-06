@@ -1,7 +1,14 @@
 <div class="card h-100">
     @if (Show.Image?.Medium != null)
     {
-        <img src="@Show.Image.Medium" class="card-img-top h-auto" alt="@Show.Name" width="210" height="295" loading="lazy" />
+        <img src="@Show.Image.Medium" class="card-img-top h-auto" alt="@Show.Name" width="210" height="295"
+             loading="lazy" />
+    }
+    else
+    {
+        <div class="card-img-top bg-secondary-subtle d-flex align-items-center justify-content-center" style="aspect-ratio: 210 / 295;">
+            <span class="text-muted">No image</span>
+        </div>
     }
     <div class="card-body">
         <h5 class="card-title">

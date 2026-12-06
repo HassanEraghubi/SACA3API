@@ -12,7 +12,7 @@ A Blazor WebAssembly app for browsing what's on TV today, searching for shows, a
 ## Features
 
 - **Airing Today** – UK shows on today's schedule, shown as cards with paging (8 per page)
-- **Search** – find any show by name, with input validation (required, 2–100 characters)
+- **Search** – find any show by name, with input validation (required, 2–100 characters),searches are stored in the URL (?q=...), so the back button returns to your results and search links can be shared
 - **Sort and filter** – sort results by relevance, name, rating or newest, and filter by genre
 - **Show details** – poster, year, rating, genres and summary for each show
 - **Cast** – the show's cast with photos, with a show all / show less toggle
