@@ -3,7 +3,7 @@
 [![Build and deploy](https://github.com/HassanEraghubi/SACA3API/actions/workflows/deploy.yml/badge.svg)](https://github.com/HassanEraghubi/SACA3API/actions/workflows/deploy.yml)
 [![CodeFactor](https://www.codefactor.io/repository/github/hassaneraghubi/saca3api/badge)](https://www.codefactor.io/repository/github/hassaneraghubi/saca3api)
 
-A Blazor WebAssembly app for browsing what's on TV today, searching for shows, and exploring their cast, episodes and ratings. All data comes live from the public [TVMaze API](https://www.tvmaze.com/api).
+A Blazor WebAssembly app for browsing what's on UK TV, searching for shows, and exploring their cast, episodes and ratings. All data comes live from the public [TVMaze API](https://www.tvmaze.com/api).
 
 **Live site:** https://hassaneraghubi.github.io/SACA3API/
 
@@ -11,12 +11,12 @@ A Blazor WebAssembly app for browsing what's on TV today, searching for shows, a
 
 ## Features
 
-- **Airing Today** – UK shows on today's schedule, shown as cards with paging (8 per page)
+- **Airing Today** – UK shows on the schedule, shown as cards with air time and paging (8 per page). Previous day / Today / Next day buttons let you browse other days, and the heading changes to match ("Airing Tomorrow", "Airing on Thursday 10 December")
 - **Search** – find any show by name from the home page or any show's page, with input validation (required, 2–100 characters). Searches are stored in the URL (?q=...), so the back button returns to your results and search links can be shared
 - **Sort and filter** – sort results by relevance, name, rating or newest, and filter by genre
-- **Show details** – poster, year, rating, genres and summary for each show, with a placeholder when there's no poster
-- **Cast** – the show's cast with photos, with a show all / show less toggle
-- **Episodes** – episode table split by season, with fallbacks for specials and missing data
+- **Show details** – poster, year, rating, status (Running / Ended), channel or streaming service, genres and summary for each show, with a link to the show's official site and a placeholder when there's no poster
+- **Cast** – the show's cast with photos, with a show all / show less toggle beside the heading so it's always in reach
+- **Episodes** – episode table split by season, showing the first 15 with a show all / show less toggle for long seasons, and fallbacks for specials and missing data
 - **Rating chart** – average episode rating for each season, with the selected season highlighted and a button to sort by rating so the best seasons are at the top
 - **Error handling** – loading states, friendly error messages, a "show not found" message and a custom 404 page
 
@@ -93,8 +93,10 @@ BASE_URL=https://hassaneraghubi.github.io/SACA3API/ dotnet test
 | Search results | Searching "Simpsons" returns *The Simpsons* |
 | No results | A nonsense search shows the no-results message |
 | Paging | Previous is disabled on page 1, and Next moves to page 2 (skipped automatically on days with 8 or fewer shows) |
+| Day buttons | Today is disabled on today, Next day shows "Airing Tomorrow", and Today goes back to "Airing Today" |
 | Open details | Clicking a result opens the correct show page |
 | Cast and episodes | The details page shows both sections |
+| Episode toggle | A long season shows 15 episodes, "Show all" shows every episode, and "Show less" goes back to 15 |
 | Rating chart | The chart appears, and clicking a season button highlights that season's bar |
 | Page not found | An invalid URL shows the custom 404 page |
 
@@ -117,6 +119,7 @@ Because the tests run against the new build *before* it's deployed, broken code 
 - **Warnings are treated as errors**, so any new warning fails the pipeline
 - Formatting is checked automatically with `dotnet format` on every push
 - All API calls live in a single injected service (`TvMazeService`), keeping pages free of HTTP code
+- The TVMaze API address lives in `wwwroot/appsettings.json` instead of being hardcoded, and is set on the injected `HttpClient` in `Program.cs`
 - Nullable reference types are enabled, and missing API data (no image, rating or episode number) is handled throughout
 
 ## Credits
