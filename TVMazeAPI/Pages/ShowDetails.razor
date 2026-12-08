@@ -76,6 +76,10 @@ else
             {
                 <p class="text-muted">No summary available.</p>
             }
+            @if (show.OfficialSite != null)
+            {
+                <a href="@show.OfficialSite" class="btn btn-sm btn-outline-primary" target="_blank" rel="noopener">Visit official site ↗</a>
+            }
         </div>
     </div>
 

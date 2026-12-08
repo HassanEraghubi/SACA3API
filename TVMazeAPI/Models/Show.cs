@@ -12,5 +12,6 @@ public class Show
     public string? Status { get; set; }
     public Channel? Network { get; set; }
     public Channel? WebChannel { get; set; }
+    public string? OfficialSite { get; set; }
 }
 
