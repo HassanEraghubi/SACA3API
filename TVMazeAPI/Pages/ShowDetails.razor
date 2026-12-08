@@ -130,7 +130,7 @@ else
             @foreach (var season in Seasons)
             {
                 <button type="button" class="btn btn-sm @(season == selectedSeason ? "btn-primary" : "btn-outline-primary")"
-                        @onclick="() => selectedSeason = season">
+                        @onclick="() => { selectedSeason = season; showAllEpisodes = false; }">
                     Season @season
                 </button>
             }
@@ -148,7 +148,7 @@ else
                     </tr>
                 </thead>
                 <tbody>
-                    @foreach (var episode in SelectedSeasonEpisodes)
+                    @foreach (var episode in showAllEpisodes ? SelectedSeasonEpisodes : SelectedSeasonEpisodes.Take(15))
                     {
                         <tr>
                             <td>@(episode.Number?.ToString() ?? "Special")</td>
@@ -161,6 +161,12 @@ else
                 </tbody>
             </table>
         </div>
+        @if (SelectedSeasonEpisodes.Count > 15)
+        {
+            <button type="button" class="btn btn-outline-secondary" @onclick="() => showAllEpisodes = !showAllEpisodes">
+                @(showAllEpisodes ? "Show less" : $"Show all {SelectedSeasonEpisodes.Count} episodes")
+            </button>
+        }
         @if (SeasonRatings.Any(s => s.Average != null))
         {
             <div class="d-flex justify-content-between align-items-center mt-4 mb-3">
@@ -201,6 +207,7 @@ else
     private string? errorMessage;
     private List<CastMember>? cast;
     private bool showAllCast;
+    private bool showAllEpisodes;
     private List<Episode>? episodes;
     private int selectedSeason;
     private bool sortByRating;
@@ -239,6 +246,7 @@ else
         showAllCast = false;
         episodes = null;
         selectedSeason = 0;
+        showAllEpisodes = false;
 
         try
         {
