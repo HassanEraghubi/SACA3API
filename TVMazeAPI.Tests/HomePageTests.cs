@@ -65,11 +65,27 @@ public class HomePageTests : TvFinderTest
         await Page.GotoAsync(BaseUrl);
         var pageOne = Page.GetByText("Page 1 of");
         await Expect(pageOne).ToBeVisibleAsync();
-        var previousButton = Page.GetByRole(AriaRole.Button, new() { Name = "Previous" });
+        var previousButton = Page.GetByRole(AriaRole.Button, new() { Name = "Previous", Exact = true });
         await Expect(previousButton).ToBeDisabledAsync();
-        await Page.GetByRole(AriaRole.Button, new() { Name = "Next" }).ClickAsync();
+        await Page.GetByRole(AriaRole.Button, new() { Name = "Next", Exact = true }).ClickAsync();
         var pageTwo = Page.GetByText("Page 2 of");
         await Expect(pageTwo).ToBeVisibleAsync();
         await Expect(previousButton).ToBeEnabledAsync();
+    }
+
+    [Test]
+    public async Task DayButtons_NextDayThenBackToToday()
+    {
+        await Page.GotoAsync(BaseUrl);
+        var todayButton = Page.GetByRole(AriaRole.Button, new() { Name = "Today", Exact = true });
+        await Expect(todayButton).ToBeDisabledAsync();
+
+        await Page.GetByRole(AriaRole.Button, new() { Name = "Next day" }).ClickAsync();
+        var tomorrowHeading = Page.GetByRole(AriaRole.Heading, new() { Name = "Airing Tomorrow" });
+        await Expect(tomorrowHeading).ToBeVisibleAsync();
+
+        await todayButton.ClickAsync();
+        var todayHeading = Page.GetByRole(AriaRole.Heading, new() { Name = "Airing Today" });
+        await Expect(todayHeading).ToBeVisibleAsync();
     }
 }
