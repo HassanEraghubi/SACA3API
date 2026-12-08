@@ -187,7 +187,7 @@ else
     private static string EpisodeLabel(ScheduleItem item)
     {
         var episode = item.Number != null ? $"E{item.Number}" : "Special";
-        return $"S{item.Season} {episode} – {item.Name}";
+        return $"{item.Airtime} · S{item.Season} {episode} – {item.Name}";
     }
 
     protected override async Task OnParametersSetAsync()
