@@ -163,7 +163,7 @@ else
         </div>
         @if (SelectedSeasonEpisodes.Count > 15)
         {
-            <button type="button" class="btn btn-outline-secondary" @onclick="() => showAllEpisodes = !showAllEpisodes">
+            <button type="button" class="btn btn-outline-secondary mt-2" @onclick="() => showAllEpisodes = !showAllEpisodes">
                 @(showAllEpisodes ? "Show less" : $"Show all {SelectedSeasonEpisodes.Count} episodes")
             </button>
         }

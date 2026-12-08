@@ -47,4 +47,17 @@ public class ShowDetailsTests : TvFinderTest
         await Expect(season1Bar).ToBeVisibleAsync();
         await Expect(progressbar).ToHaveClassAsync(new Regex("bg-primary"));
     }
+
+    [Test]
+    public async Task EpisodeToggle_ShowAllThenLess()
+    {
+        await Page.GotoAsync(BaseUrl + "show/793");
+        var episodesRows = Page.Locator("tbody tr");
+        await Expect(episodesRows).ToHaveCountAsync(15);
+        await Page.GetByRole(AriaRole.Button, new() { Name = "Show all 91 episodes" }).ClickAsync();
+        await Expect(episodesRows).ToHaveCountAsync(91);
+
+        await Page.GetByRole(AriaRole.Button, new() { Name = "Show less" }).ClickAsync();
+        await Expect(episodesRows).ToHaveCountAsync(15);
+    }
 }
