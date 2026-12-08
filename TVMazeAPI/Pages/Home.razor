@@ -68,7 +68,14 @@
 }
 else
 {
-    <h1>Airing Today</h1>
+    <div class="d-flex justify-content-between align-items-center flex-wrap gap-3 mb-3">
+        <h1 class="mb-0">Airing @DayLabel</h1>
+        <div class="d-flex gap-2">
+            <button type="button" class="btn btn-sm btn-outline-primary" @onclick="() => ChangeDay(-1)">‹ Previous day</button>
+            <button type="button" class="btn btn-sm btn-outline-primary" disabled="@(selectedDate == Today)" @onclick="GoToToday">Today</button>
+            <button type="button" class="btn btn-sm btn-outline-primary" @onclick="() => ChangeDay(1)">Next day ›</button>
+        </div>
+    </div>
 
     @if (scheduleError != null)
     {
@@ -82,12 +89,12 @@ else
     }
     else if (schedule.Count == 0)
     {
-        <p>Nothing airing today.</p>
+        <p>Nothing scheduled for this day.</p>
     }
     else
     {
         <div class="row row-cols-2 row-cols-md-4 g-3">
-            
+        
             @foreach (var item in PagedSchedule)
             {
                 <div class="col">
@@ -97,7 +104,7 @@ else
         </div>
         @if (TotalPages > 1)
         {
-            <nav class="d-flex justify-content-center align-items-center gap-3 mt-4" aria-label="Airing today pages">
+            <nav class="d-flex justify-content-center align-items-center gap-3 mt-4" aria-label="Schedule Pages">
                 <button type="button" class="btn btn-outline-primary" disabled="@(currentPage == 1)" @onclick="() => currentPage--">
                     Previous
                 </button>
@@ -124,9 +131,11 @@ else
     private string selectedGenre = "";
     private const int PageSize = 8;
     private int currentPage = 1;
-    
+    private DateOnly selectedDate = Today;
+
     [SupplyParameterFromQuery(Name = "q")]
     public string? Query { get; set; }
+    private static DateOnly Today => DateOnly.FromDateTime(DateTime.Today);
 
     private int TotalPages
     {
@@ -172,16 +181,23 @@ else
         }
     }
 
-    protected override async Task OnInitializedAsync()
+    private async Task LoadScheduleAsync(DateOnly date)
     {
+        schedule = null;
+        scheduleError = null;
         try
         {
-            schedule = await TvMaze.GetScheduleAsync();
+            schedule = await TvMaze.GetScheduleAsync(date);
         }
         catch
         {
-            scheduleError = "Couldn't load today's schedule.";
+            scheduleError = "Couldn't load the schedule.";
         }
+    }
+
+    protected override async Task OnInitializedAsync()
+    {
+        await LoadScheduleAsync(selectedDate);
     }
 
     private static string EpisodeLabel(ScheduleItem item)
@@ -229,5 +245,30 @@ else
         var genres = show.Genres.Count > 0 ? string.Join(", ", show.Genres) : "No genres";
         var year = show.Premiered?.Year.ToString() ?? "Unknown year";
         return $"{genres} · {year}";
+    }
+
+    private string DayLabel
+    {
+        get
+        {
+            if (selectedDate == Today) return "Today";
+            if (selectedDate == Today.AddDays(1)) return "Tomorrow";
+            if (selectedDate == Today.AddDays(-1)) return "Yesterday";
+            return $"on {selectedDate:dddd d MMMM}";
+        }
+    }
+
+    private async Task ChangeDay(int days)
+    {
+        selectedDate = selectedDate.AddDays(days);
+        currentPage = 1;
+        await LoadScheduleAsync(selectedDate);
+    }
+
+    private async Task GoToToday()
+    {
+        selectedDate = Today;
+        currentPage = 1;
+        await LoadScheduleAsync(selectedDate);
     }
 }

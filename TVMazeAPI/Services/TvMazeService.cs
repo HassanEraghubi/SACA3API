@@ -12,9 +12,9 @@ public class TvMazeService
         this.http = http;
     }
 
-    public async Task<List<ScheduleItem>> GetScheduleAsync()
+    public async Task<List<ScheduleItem>> GetScheduleAsync(DateOnly date)
     {
-        var items = await http.GetFromJsonAsync<List<ScheduleItem>>("schedule?country=GB");
+        var items = await http.GetFromJsonAsync<List<ScheduleItem>>($"schedule?country=GB&date={date:yyyy-MM-dd}");
 
         return items ?? new();
     }
