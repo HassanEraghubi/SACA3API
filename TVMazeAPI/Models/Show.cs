@@ -9,5 +9,8 @@ public class Show
     public string? Summary { get; set; }
     public Rating? Rating { get; set; }
     public Image? Image { get; set; }
+    public string? Status { get; set; }
+    public Channel? Network { get; set; }
+    public Channel? WebChannel { get; set; }
 }
 

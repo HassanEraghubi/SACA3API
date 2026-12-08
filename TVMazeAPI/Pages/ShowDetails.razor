@@ -46,7 +46,17 @@ else
                 {
                     <span class="badge bg-warning text-dark ms-2">★ @show.Rating.Average</span>
                 }
+                <span class="badge ms-2 @(show.Status == "Running" ? "bg-success" : "bg-secondary")">
+                    @show.Status
+                </span>
+                @if (show.WebChannel?.Name != null || show.Network?.Name != null)
+                {
+                    <span class="badge ms-2 bg-info">
+                        @(show.Network?.Name ?? show.WebChannel?.Name)
+                    </span>
+                }
             </p>
+
 
             @if (show.Genres.Count > 0)
             {
